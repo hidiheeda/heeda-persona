@@ -11,3 +11,6 @@ __pycache__/
 .env.*
 !.env.example
 .vercel
+
+## 개인정보 (공개 저장소에 올리지 않음)
+/backend/spokes/guest/persona/data/team_members.csv
