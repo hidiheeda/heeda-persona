@@ -198,3 +198,17 @@ export type AllocationResponse = {
     expected_arrest_rate: number
     districts: DistrictAllocation[]
 }
+
+// backend/spokes/guest/persona/adapter/inbound/api/v1/schema/saju_schema.py
+// birth_date는 YYYY-MM-DD(음력이면 음력 날짜 그대로), birth_time은 HH:MM이고 모르면 null입니다.
+export type SajuRequest = {
+    name: string
+    birth_date: string
+    birth_time: string | null
+    calendar_type: "SOLAR" | "LUNAR"
+    // 음력 윤달인지입니다. 양력이면 false입니다.
+    is_leap_month: boolean
+    gender: "M" | "F"
+}
+// 저장하기 전에는 profile_id와 created_at이 둘 다 null입니다.
+export type SajuResponse = SajuRequest & { profile_id: number | null; created_at: string | null }

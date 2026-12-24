@@ -30,7 +30,7 @@ npm run dev
 - `backend/spokes/guest/persona/`
 - `frontend/app/persona/`, `frontend/app/saju/`, `frontend/app/admin/persona/`
 - `frontend/assets/heeda/persona/`
-- `frontend/components/persona-*.tsx`, `saju-status.tsx`, `yin-yang-icon.tsx`
+- `frontend/components/persona-*.tsx`, `saju-birth-form.tsx`, `saju-scene.tsx`, `saju-status.tsx`, `yin-yang-icon.tsx`
 - `frontend/lib/personas.ts`
 
 새 기능의 화면·컴포넌트 파일을 추가하면 이 목록에도 적습니다.
