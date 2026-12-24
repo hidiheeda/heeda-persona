@@ -1,7 +1,11 @@
 # 사주 스키마 (출생 정보 입력)
 
 사주 API가 주고받는 JSON의 모양입니다. 코드는 `backend/spokes/guest/persona/adapter/inbound/api/v1/schema/saju_schema.py`에 있습니다.
-API 주소와 라우터는 아직 없습니다.
+
+| API | 하는 일 | 요청 | 응답 |
+|---|---|---|---|
+| `POST /api/saju/birth-profile` | 출생 정보 검사 (아직 저장하지 않음) | `SajuRequest` | `SajuResponse` |
+| `POST /api/saju/calculate` | 사주 계산 | `SajuRequest` | `SajuOutputDto` |
 
 ## 요청: `SajuRequest`
 
@@ -48,6 +52,30 @@ API 주소와 라우터는 아직 없습니다.
   "created_at": null
 }
 ```
+
+## 사주 계산 응답: `SajuOutputDto`
+
+코드는 `backend/spokes/guest/persona/saju/use_cases/dtos/saju_output_dto.py`에 있습니다.
+
+```json
+{
+  "pillars": {
+    "year": { "korean": "을해", "hanja": "乙亥", "stem_ten_god": "비견", "branch_ten_god": "정인" },
+    "month": { "korean": "경진", "hanja": "庚辰", "stem_ten_god": "정관", "branch_ten_god": "정재" },
+    "day": { "korean": "을해", "hanja": "乙亥", "stem_ten_god": "일간", "branch_ten_god": "정인" },
+    "hour": { "korean": "계미", "hanja": "癸未", "stem_ten_god": "편인", "branch_ten_god": "편재" }
+  },
+  "element_counts": { "wood": 2, "fire": 0, "earth": 2, "metal": 1, "water": 3 },
+  "is_noon_assumed": false
+}
+```
+
+- `year`, `month`, `day`, `hour`는 연주, 월주, 일주, 시주입니다. `birth_time`이 `null`이면 `hour`도 `null`입니다.
+- `stem_ten_god`, `branch_ten_god`은 천간과 지지의 십신입니다. 일주의 천간은 기준이 되는 자신이라 `일간`입니다.
+- `element_counts`는 오행별 글자 수로, 합계는 8입니다(`hour`가 `null`이면 6).
+- 날짜는 자정에 바뀝니다. 밤 11시 이후 출생도 그날 날짜로 계산합니다.
+- `is_noon_assumed`가 `true`면 낮 12시로 가정한 결과라 실제와 다를 수 있습니다. 화면에 안내 문구를 보여 주세요. 태어난 시간을 모르는데 절기가 바뀌는 날이나 서머타임 기간(1948~51, 1955~60, 1987~88년)에 태어난 경우입니다. 이때도 `hour`는 `null`입니다.
+- 실제로 없는 음력 날짜처럼 계산할 수 없는 입력은 422와 안내 문구(`detail`)를 돌려줍니다.
 
 ## 어디서 무엇을 검사하나
 

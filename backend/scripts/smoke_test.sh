@@ -40,6 +40,11 @@ check "잘못된 형식은 422" 422 "$(printf '%s' "$invalid" | tail -n 1)"
 case "$invalid" in *wrong-date*) leaked=yes ;; *) leaked=no ;; esac
 check "오류 응답에 입력값이 없음" no "$leaked"
 
+saju="$(curl -s -m 20 -H 'Content-Type: application/json' -d "$(body 1995-03-15)" "$base_url/api/saju/calculate")"
+case "$saju" in *'"day":{"korean":"을사"'*) day_pillar=을사 ;; *) day_pillar="$saju" ;; esac
+# 을사는 천문연 달력(lunar_calendar_1970_2020.csv)의 일진입니다.
+check "사주 계산(1995-03-15의 일주)" 을사 "$day_pillar"
+
 cors_status() { # 프론트엔드 주소 → 브라우저 사전 요청(preflight)의 상태 코드
   curl -s -m 20 -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $1" \
     -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' \
