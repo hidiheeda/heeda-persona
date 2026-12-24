@@ -2,3 +2,4 @@ fastapi
 uvicorn
 python-dotenv
 requests
+pysaju==0.6.0
